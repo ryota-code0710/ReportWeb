@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コネクト・セーフ・ジャパン (CSJ) | いじめ通報・相談窓口</title>
+    <meta name="description" content="オンラインでのいじめ監視・通報を通じて、子どもたちを安全な解決へ繋ぐプロジェクトです。一人で悩まず、まずはご相談ください。">
+    
+    <style>
+        /* =========================================
+           1. 変数定義とリセットCSS
+        ========================================= */
+        :root {
+            --primary-color: #003366; /* 信頼感のあるネイビー */
+            --accent-color: #007BFF;  /* 行動を促すブルー */
+            --bg-color: #F8FAFC;      /* 優しい背景色（極薄い青み） */
+            --text-color: #333333;
+            --light-text: #666666;
+            --white: #FFFFFF;
+            --danger-color: #E63946;  /* 緊急時の赤 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: var(--accent-color); }
+        img { max-width: 100%; height: auto; }
+
+        /* =========================================
+           2. ヘッダー＆ナビゲーション
+        ========================================= */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        .nav-links a.btn-nav {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* =========================================
+           3. ヒーローセクション（トップの看板）
+        ========================================= */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #00509E 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-large {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           4. コンテンツエリア（共通）
+        ========================================= */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section { margin-bottom: 60px; }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           5. フォームセクション
+        ========================================= */
+        .form-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group { margin-bottom: 25px; }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .required {
+            color: var(--white);
+            background-color: var(--danger-color);
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .help-text {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .privacy-notice {
+            background-color: #FFF3CD;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            border-left: 4px solid #FFEEBA;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover { background-color: #0056b3; }
+
+        /* =========================================
+           6. フッター
+        ========================================= */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 10px; }
+
+        /* =========================================
+           7. スマホ向け調整 (レスポンシブ)
+        ========================================= */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .hero p { font-size: 1rem; }
+            .nav-links a { display: none; } /* スマホではナビを隠すかハンバーガーにする */
+            .nav-links a.btn-nav { display: inline-block; margin-left: 0; }
+            .form-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">CSJ</div>
+            <nav class="nav-links">
+                <a href="#about">CSJについて</a>
+                <a href="#contact" class="btn-nav">通報・相談する</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>一人で悩まないで。<br>そのSOSを、解決へ繋ぎます。</h1>
+        <p>コネクト・セーフ・ジャパン(CSJ)は、ネットや学校でのいじめを監視し、<br>安全な解決（学校・専門機関）へと確実に繋ぐためのオンライン拠点です。</p>
+        <a href="#contact" class="btn-large">今すぐ通報・相談する</a>
+    </div>
+
+    <main>
+        <section id="about">
+            <h2>CSJ（コネクト・セーフ・ジャパン）とは</h2>
+            <p>「学校に行きたくない」「誰にも言えない」……。私たちは、そんな子どもたちの声を決して一人きりにさせないために生まれました。<br><br>当団体は、いじめの目撃情報やSOSをオンラインで受け付け、状況に応じて学校や教育委員会、警察などの適切な機関へと繋ぐ「架け橋」となります。秘密は厳守しますので、安心してお話しください。</p>
+        </section>
+
+        <section id="contact">
+            <h2>通報・相談フォーム</h2>
+            <div class="form-card">
+                
+                <div class="privacy-notice">
+                    <strong>【お約束】秘密は絶対に守ります</strong><br>
+                    送っていただいた内容やあなたの連絡先を、あなたの許可なく学校や相手に伝えることは絶対にありません。（※命に関わる緊急時を除きます）
+                </div>
+
+                <form id="csjMainForm">
+                    
+                    <div class="form-group">
+                        <label for="reportType">窓口の選択 <span class="required">必須</span></label>
+                        <select id="reportType" name="type" required>
+                            <option value="">選択してください</option>
+                            <option value="report">【通報】いじめを目撃した・知っている</option>
+                            <option value="support">【相談】自分が被害に遭っている・話を聞いてほしい</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userName">あなたのお名前</label>
+                        <span class="help-text">※ニックネームでもOKです。言いたくない場合は空欄で構いません。</span>
+                        <input type="text" id="userName" name="name" placeholder="例：匿名希望、あきら">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactInfo">返信用の連絡先 <span class="required">必須</span></label>
+                        <span class="help-text">※メールアドレスをご記入ください。こちらから今後の対応についてご連絡します。</span>
+                        <input type="email" id="contactInfo" name="email" required placeholder="例：your-email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">詳しい状況 <span class="required">必須</span></label>
+                        <span class="help-text">※「いつ」「どこで」「誰が」「何をしたか」など、分かる範囲で詳しく教えてください。</span>
+                        <textarea id="details" name="message" rows="8" required placeholder="ここに内容を入力してください..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="evidence">証拠のアップロード（任意）</label>
+                        <span class="help-text">※SNSのスクリーンショットや写真があれば添付してください。（現在は準備中）</span>
+                        <input type="file" id="evidence" name="file" disabled>
+                    </div>
+
+                    <button type="submit" class="btn-submit">安全に送信する</button>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>コネクト・セーフ・ジャパン (CSJ)</p>
+        <p>Email: csj.info@icloud.com</p>
+        <p><small>&copy; 202X Connect Safe Japan. All rights reserved.</small></p>
+    </footer>
+    <script>
+    document.getElementById('csjMainForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // 通常のフォーム送信をストップ
+        
+        const submitBtn = document.querySelector('.btn-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = "送信中...";
+
+        // フォームのデータを取得
+        const formData = {
+            type: document.getElementById('reportType').value,
+            name: document.getElementById('userName').value,
+            email: document.getElementById('contactInfo').value,
+            message: document.getElementById('details').value
+        };
+
+        // GASのウェブアプリURL（ここにコピーしたURLを貼り付けます）
+        const gasUrl = "https://script.google.com/macros/s/AKfycbxrZdnTH9ocgCRGNXCKts7bcR2cGVGy--NXSgjHcSJDbO0uE8EHBXWxDSc40TihOGis/exec"; 
+
+        fetch(gasUrl, {
+            method: 'POST',
+            body: JSON.stringify(formData),
+            headers: {
+                'Content-Type': 'text/plain' // GASでCORSエラーを防ぐためのテクニック
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.status === "success") {
+                alert("送信が完了しました。勇気を出して繋いでくれてありがとうございます。");
+                document.getElementById('csjMainForm').reset();
+            } else {
+                alert("エラー: " + data.message);
+            }
+        })
+        .catch(error => {
+            alert("通信エラーが発生しました。お手数ですが時間をおいて再度お試しください。");
+            console.error('Error:', error);
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "安全に送信する";
+        });
+    });
+</script>
+</body>
+</html>
